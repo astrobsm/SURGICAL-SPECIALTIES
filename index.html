@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareBridge Surgical Specialties - Surgical Estimate Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- html2canvas for capturing content -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>CareBridge Surgical Specialties</h1>
+            <p>Professional Surgical Estimate Generator</p>
+        </header>
+
+        <!-- Main Form -->
+        <main class="main-content">
+            <form id="surgicalEstimateForm">
+                <!-- Patient Details Section -->
+                <section class="form-section">
+                    <h2>Patient Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Patient Name *</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age *</label>
+                            <input type="number" id="patientAge" name="patientAge" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientGender">Gender *</label>
+                            <select id="patientGender" name="patientGender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" name="patientPhone">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="patientAddress">Address</label>
+                            <textarea id="patientAddress" name="patientAddress" rows="3"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hospital Information Section -->
+                <section class="form-section">
+                    <h2>Hospital Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="hospitalName">Hospital Name *</label>
+                            <input type="text" id="hospitalName" name="hospitalName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hospitalLocation">Location *</label>
+                            <input type="text" id="hospitalLocation" name="hospitalLocation" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimateDate">Estimate Date *</label>
+                            <input type="date" id="estimateDate" name="estimateDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimateNumber">Estimate Number</label>
+                            <input type="text" id="estimateNumber" name="estimateNumber">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Diagnosis Section -->
+                <section class="form-section">
+                    <h2>Diagnosis</h2>
+                    <div class="form-group">
+                        <label for="primaryDiagnosis">Primary Diagnosis *</label>
+                        <input type="text" id="primaryDiagnosis" name="primaryDiagnosis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="secondaryDiagnosis">Secondary Diagnosis</label>
+                        <textarea id="secondaryDiagnosis" name="secondaryDiagnosis" rows="3"></textarea>
+                    </div>
+                </section>
+
+                <!-- Procedures Section -->
+                <section class="form-section">
+                    <h2>Planned Procedures</h2>
+                    <div class="form-group">
+                        <label for="primaryProcedure">Primary Procedure *</label>
+                        <input type="text" id="primaryProcedure" name="primaryProcedure" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalProcedures">Additional Procedures</label>
+                        <textarea id="additionalProcedures" name="additionalProcedures" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="procedureComplexity">Procedure Complexity</label>
+                        <select id="procedureComplexity" name="procedureComplexity">
+                            <option value="">Select Complexity</option>
+                            <option value="Simple">Simple</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Complex">Complex</option>
+                            <option value="Highly Complex">Highly Complex</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Fee Breakdown Section -->
+                <section class="form-section">
+                    <h2>Fee Breakdown</h2>
+                    <div class="fee-grid">
+                        <div class="form-group">
+                            <label for="registrationFee">Registration Fee</label>
+                            <input type="number" id="registrationFee" name="registrationFee" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="surgicalShoppingList">Surgical Shopping List Items</label>
+                            <input type="number" id="surgicalShoppingList" name="surgicalShoppingList" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="theaterUsage">Use of Theater</label>
+                            <input type="number" id="theaterUsage" name="theaterUsage" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="anesthetistFee">Anesthetist Fee</label>
+                            <input type="number" id="anesthetistFee" name="anesthetistFee" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="surgeonFee">Surgeon Fee</label>
+                            <input type="number" id="surgeonFee" name="surgeonFee" step="0.01" min="0">
+                        </div>
+                        <div class="form-group total-section">
+                            <label for="totalAmount">Total Amount</label>
+                            <input type="number" id="totalAmount" name="totalAmount" step="0.01" min="0" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="disclaimer">
+                        <p><strong>Important Note:</strong> The total amount from this breakdown does not cover the admission fees and post-operative medication. The admission fees will depend on the choice of room and duration of admission.</p>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" id="generateEstimate" class="btn btn-primary">Generate Estimate</button>
+                    <button type="button" id="exportPDF" class="btn btn-secondary">Export as PDF</button>
+                    <button type="button" id="exportJPG" class="btn btn-secondary">Export as JPG</button>
+                    <button type="button" id="shareWhatsApp" class="btn btn-success">Share on WhatsApp</button>
+                    <button type="reset" class="btn btn-outline">Clear Form</button>
+                </div>
+            </form>
+        </main>
+
+        <!-- Estimate Preview Section -->
+        <section id="estimatePreview" class="estimate-preview">
+            <div class="estimate-header">
+                <h2>Surgical Estimate</h2>
+                <div class="estimate-meta">
+                    <p><strong>Estimate #:</strong> <span id="previewEstimateNumber"></span></p>
+                    <p><strong>Date:</strong> <span id="previewDate"></span></p>
+                </div>
+            </div>
+
+            <div class="estimate-content">
+                <div class="patient-info">
+                    <h3>Patient Information</h3>
+                    <p><strong>Name:</strong> <span id="previewPatientName"></span></p>
+                    <p><strong>Age:</strong> <span id="previewPatientAge"></span></p>
+                    <p><strong>Gender:</strong> <span id="previewPatientGender"></span></p>
+                    <p><strong>Phone:</strong> <span id="previewPatientPhone"></span></p>
+                    <p><strong>Address:</strong> <span id="previewPatientAddress"></span></p>
+                </div>
+
+                <div class="hospital-info">
+                    <h3>Hospital Information</h3>
+                    <p><strong>Hospital:</strong> <span id="previewHospitalName"></span></p>
+                    <p><strong>Location:</strong> <span id="previewHospitalLocation"></span></p>
+                </div>
+
+                <div class="diagnosis-info">
+                    <h3>Diagnosis</h3>
+                    <p><strong>Primary:</strong> <span id="previewPrimaryDiagnosis"></span></p>
+                    <p><strong>Secondary:</strong> <span id="previewSecondaryDiagnosis"></span></p>
+                </div>
+
+                <div class="procedure-info">
+                    <h3>Planned Procedures</h3>
+                    <p><strong>Primary Procedure:</strong> <span id="previewPrimaryProcedure"></span></p>
+                    <p><strong>Additional Procedures:</strong> <span id="previewAdditionalProcedures"></span></p>
+                    <p><strong>Complexity:</strong> <span id="previewProcedureComplexity"></span></p>
+                </div>
+
+                <div class="fee-breakdown">
+                    <h3>Fee Breakdown</h3>
+                    <table class="fee-table">
+                        <tbody>
+                            <tr>
+                                <td>Registration Fee</td>
+                                <td class="amount">₦<span id="previewRegistrationFee"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Surgical Shopping List Items</td>
+                                <td class="amount">₦<span id="previewSurgicalShoppingList"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Use of Theater</td>
+                                <td class="amount">₦<span id="previewTheaterUsage"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Anesthetist Fee</td>
+                                <td class="amount">₦<span id="previewAnesthetistFee"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Surgeon Fee</td>
+                                <td class="amount">₦<span id="previewSurgeonFee"></span></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total Amount</strong></td>
+                                <td class="amount"><strong>₦<span id="previewTotalAmount"></span></strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="disclaimer-preview">
+                    <p><strong>Important Note:</strong> The total amount from this breakdown does not cover the admission fees and post-operative medication. The admission fees will depend on the choice of room and duration of admission.</p>
+                </div>
+            </div>
+
+            <div class="estimate-footer">
+                <p>Generated by CareBridge Surgical Specialties</p>
+                <p>Date: <span id="generatedDate"></span></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
