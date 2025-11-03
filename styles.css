@@ -47,6 +47,28 @@ body {
     box-shadow: var(--shadow);
 }
 
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background: var(--white);
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.header-text {
+    text-align: center;
+}
+
 .header h1 {
     font-size: 2.5rem;
     font-weight: 700;
@@ -262,16 +284,46 @@ textarea {
 .estimate-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 30px;
     padding-bottom: 20px;
     border-bottom: 3px solid var(--primary-green);
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.estimate-header h2 {
+.estimate-header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.estimate-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background: var(--light-gray);
+    border-radius: 50%;
+    padding: 5px;
+    border: 2px solid var(--primary-green);
+}
+
+.estimate-title-section h2 {
     color: var(--navy-blue);
     font-size: 2rem;
+    margin: 0 0 5px 0;
+}
+
+.company-name {
+    color: var(--primary-green);
+    font-weight: 600;
+    font-size: 1.1rem;
     margin: 0;
+}
+
+.estimate-meta {
+    text-align: right;
 }
 
 .estimate-meta p {
@@ -380,14 +432,47 @@ textarea {
     color: var(--text-light);
 }
 
-.estimate-footer p {
-    margin: 5px 0;
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: var(--light-gray);
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid var(--primary-green);
+}
+
+.footer-text {
+    text-align: center;
+}
+
+.footer-text p {
+    margin: 3px 0;
+    font-size: 0.9rem;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {
         padding: 10px;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .logo {
+        width: 60px;
+        height: 60px;
     }
     
     .header h1 {
@@ -421,14 +506,42 @@ textarea {
         gap: 15px;
     }
     
-    .estimate-header h2 {
+    .estimate-header-content {
+        justify-content: center;
+    }
+    
+    .estimate-meta {
+        text-align: center;
+    }
+    
+    .estimate-logo {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .estimate-title-section h2 {
         font-size: 1.5rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .footer-logo {
+        width: 40px;
+        height: 40px;
     }
 }
 
 @media (max-width: 480px) {
     .header {
         padding: 20px 15px;
+    }
+    
+    .logo {
+        width: 50px;
+        height: 50px;
     }
     
     .main-content {
@@ -441,6 +554,24 @@ textarea {
     
     .fee-table td {
         padding: 10px 15px;
+    }
+    
+    .estimate-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .footer-logo {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .header-text h1 {
+        font-size: 1.8rem;
+    }
+    
+    .estimate-title-section h2 {
+        font-size: 1.3rem;
     }
 }
 
@@ -463,6 +594,11 @@ textarea {
     
     .estimate-header, .estimate-content, .estimate-footer {
         page-break-inside: avoid;
+    }
+    
+    .estimate-logo, .footer-logo {
+        background: white !important;
+        border: 1px solid #333 !important;
     }
 }
 
